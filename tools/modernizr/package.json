@@ -1,0 +1,12 @@
+{
+  "name": "jwebmp-modernizr-build",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Reproducible build of the Modernizr browser script delivered by the JWebMP Modernizr plugin",
+  "scripts": {
+    "build": "modernizr -c modernizr-config.json -d ../../src/main/resources/assets/modernizr/modernizr.js"
+  },
+  "dependencies": {
+    "modernizr": "3.13.1"
+  }
+}

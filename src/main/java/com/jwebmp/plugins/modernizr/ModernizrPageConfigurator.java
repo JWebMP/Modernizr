@@ -1,55 +1,80 @@
 /*
  * Copyright (C) 2017 GedMarc
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ *      http://www.apache.org/licenses/LICENSE-2.0
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  */
 
 package com.jwebmp.plugins.modernizr;
 
 import com.google.inject.Singleton;
 import com.jwebmp.core.Page;
+import com.jwebmp.core.base.angular.client.annotations.angularconfig.NgScript;
+import com.jwebmp.core.base.angular.client.annotations.typescript.TsDependency;
 import com.jwebmp.core.plugins.PluginInformation;
 import com.jwebmp.core.plugins.PluginStatus;
 import com.jwebmp.core.services.IPage;
 import com.jwebmp.core.services.IPageConfigurator;
-
 import jakarta.validation.constraints.NotNull;
 
-@PluginInformation(pluginName = "Modernizr",
+/**
+ * Registers the Modernizr feature detection library with the Angular build.
+ * <p>
+ * Modernizr is distributed on npm as a build tool, not as a ready to use browser script, so the
+ * browser script is generated from the pinned npm package with the feature set in
+ * {@code tools/modernizr/modernizr-config.json} and shipped as the classpath resource
+ * {@value #SCRIPT_RESOURCE}. Angular asset processing copies it to {@code public/assets/modernizr/}
+ * and {@link NgScript} adds it to the global scripts, which exposes the global {@code Modernizr}
+ * object and the feature classes on the {@code html} element. The {@link TsDependency} records the
+ * upstream version that the script was built from.
+ *
+ * @see <a href="https://modernizr.com/">Modernizr</a>
+ */
+@PluginInformation(
+        pluginName = "Modernizr",
         pluginUniqueName = "modernizr",
         pluginDescription = "Provides information about the browser/device capabilities",
-        pluginVersion = "1.0",
-        pluginDependancyUniqueIDs = "jquery",
+        pluginVersion = ModernizrPageConfigurator.MODERNIZR_VERSION,
         pluginCategories = "jwebmp, modernizr",
         pluginSubtitle = "Device Capability Detection",
-        pluginGitUrl = "https://modernizr.com/",
-        pluginSourceUrl = "https://github.com/GedMarc/JWebMP-Modernizr",
-        pluginWikiUrl = "https://github.com/GedMarc/JWebMP-Modernizr/wiki",
+        pluginGitUrl = "https://github.com/JWebMP/Modernizr",
+        pluginSourceUrl = "https://github.com/Modernizr/Modernizr",
+        pluginWikiUrl = "https://github.com/JWebMP/Modernizr",
         pluginOriginalHomepage = "https://modernizr.com/",
-        pluginDownloadUrl = "https://mvnrepository.com/artifact/com.jwebmp.plugins.javascript/jwebmp-modernizr",
+        pluginDownloadUrl = "https://mvnrepository.com/artifact/com.jwebmp.plugins/modernizr",
         pluginIconUrl = "https://modernizr.com/img/logo.svg",
         pluginIconImageUrl = "https://modernizr.com/img/logo.svg",
-        pluginLastUpdatedDate = "2017/08/28",
-        pluginGroupId = "com.jwebmp.plugins.javascript",
-        pluginArtifactId = "jwebmp-modernizr",
+        pluginLastUpdatedDate = "2026/12/09",
+        pluginGroupId = "com.jwebmp.plugins",
+        pluginArtifactId = "modernizr",
         pluginModuleName = "com.jwebmp.plugins.modernizr",
-        pluginStatus = PluginStatus.Released
-)
+        pluginStatus = PluginStatus.Released)
+@TsDependency(value = "modernizr", version = ModernizrPageConfigurator.MODERNIZR_VERSION)
+@NgScript(value = ModernizrPageConfigurator.NG_SCRIPT, name = "modernizr", sortOrder = 1)
 @Singleton
-public class ModernizrPageConfigurator
-        implements IPageConfigurator<ModernizrPageConfigurator>
-{
+public class ModernizrPageConfigurator implements IPageConfigurator<ModernizrPageConfigurator> {
+    /**
+     * The exact upstream npm version the shipped script is built from
+     */
+    public static final String MODERNIZR_VERSION = "3.13.1";
+    /**
+     * The classpath location of the generated script
+     */
+    public static final String SCRIPT_RESOURCE = "assets/modernizr/modernizr.js";
+    /**
+     * The script path in the Angular workspace, where asset processing places {@link #SCRIPT_RESOURCE}
+     */
+    public static final String NG_SCRIPT = "public/" + SCRIPT_RESOURCE;
+
     /**
      * If this configurator is enabled
      */
@@ -58,45 +83,40 @@ public class ModernizrPageConfigurator
     /**
      * Configures the page for this component
      */
-    public ModernizrPageConfigurator()
-    {
-        //Nothing Needed
+    public ModernizrPageConfigurator() {
+        // Nothing Needed
     }
 
     /**
-     * Method isEnabled returns the enabled of this AngularAnimatedChangePageConfigurator object.
+     * Method isEnabled returns the enabled of this ModernizrPageConfigurator object.
      * <p>
      * If this configurator is enabled
      *
-     * @return the enabled (type boolean) of this AngularAnimatedChangePageConfigurator object.
+     * @return the enabled (type boolean) of this ModernizrPageConfigurator object.
      */
-    public static boolean isEnabled()
-    {
+    public static boolean isEnabled() {
         return ModernizrPageConfigurator.enabled;
     }
 
     /**
-     * Method setEnabled sets the enabled of this AngularAnimatedChangePageConfigurator object.
+     * Method setEnabled sets the enabled of this ModernizrPageConfigurator object.
      * <p>
      * If this configurator is enabled
      *
-     * @param mustEnable the enabled of this AngularAnimatedChangePageConfigurator object.
+     * @param mustEnable the enabled of this ModernizrPageConfigurator object.
      */
-    public static void setEnabled(boolean mustEnable)
-    {
+    public static void setEnabled(boolean mustEnable) {
         ModernizrPageConfigurator.enabled = mustEnable;
     }
 
     @NotNull
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return ModernizrPageConfigurator.enabled;
     }
 }

@@ -30,7 +30,7 @@ import com.jwebmp.core.base.servlets.interfaces.ReferencePool;
 public enum ModernizrReferencePool
 		implements ReferencePool
 {
-	ModernizrReference(new JavascriptReference("Modernizr", 1.0, "modernizr.js", 3), null);
+	ModernizrReference(new JavascriptReference("Modernizr", 3.13, ModernizrPageConfigurator.SCRIPT_RESOURCE, 3), null);
 
 	private JavascriptReference javaScriptReference;
 	private CSSReference cssReference;

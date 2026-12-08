@@ -17,3 +17,7 @@ persistence.xml
 *.iml
 /.idea/
 /flatter.pom
+
+/tools/modernizr/node_modules/
+/dependency-reduced-pom.xml
+/logs/

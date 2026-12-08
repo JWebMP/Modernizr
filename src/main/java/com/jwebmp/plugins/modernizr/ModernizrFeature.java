@@ -21,7 +21,8 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
- * Adds on a ToolTip, String for custom text using header theme, Div for custom contents
+ * Adds the Modernizr browser script to the page for a component. The script defines the global
+ * {@code Modernizr} object, see {@link ModernizrPageConfigurator} for how it is delivered.
  *
  * @author MMagon
  * @version 1.0
@@ -33,10 +34,10 @@ public class ModernizrFeature
 
 
 	/**
-	 * Constructs a new Tooltip ComponentFeatureBase for a component. Adds the tooltip text as the Title attribute to the component
+	 * Constructs a new Modernizr feature for a component.
 	 * <p>
 	 *
-	 * @param forComponent
+	 * @param forComponent the component the feature is added to
 	 */
 	public ModernizrFeature(IComponentHierarchyBase<?,?> forComponent)
 	{
