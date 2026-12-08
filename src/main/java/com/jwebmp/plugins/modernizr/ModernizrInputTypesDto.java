@@ -25,7 +25,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @version 1.0
  * @since Nov 21, 2016
  */
-public class ModernizrInputTypesDto
+@SuppressWarnings("unchecked")
+public class ModernizrInputTypesDto<J extends ModernizrInputTypesDto<J>>
 {
 
 	private Boolean search;
@@ -66,9 +67,10 @@ public class ModernizrInputTypesDto
 	 *
 	 * @param search
 	 */
-	public void setSearch(Boolean search)
+	public J setSearch(Boolean search)
 	{
 		this.search = search;
+		return (J) this;
 	}
 
 	/**
@@ -86,9 +88,10 @@ public class ModernizrInputTypesDto
 	 *
 	 * @param tel
 	 */
-	public void setTel(Boolean tel)
+	public J setTel(Boolean tel)
 	{
 		this.tel = tel;
+		return (J) this;
 	}
 
 	/**
@@ -106,9 +109,10 @@ public class ModernizrInputTypesDto
 	 *
 	 * @param url
 	 */
-	public void setUrl(Boolean url)
+	public J setUrl(Boolean url)
 	{
 		this.url = url;
+		return (J) this;
 	}
 
 	/**
@@ -126,9 +130,10 @@ public class ModernizrInputTypesDto
 	 *
 	 * @param email
 	 */
-	public void setEmail(Boolean email)
+	public J setEmail(Boolean email)
 	{
 		this.email = email;
+		return (J) this;
 	}
 
 	/**
@@ -146,9 +151,10 @@ public class ModernizrInputTypesDto
 	 *
 	 * @param dateTime
 	 */
-	public void setDateTime(Boolean dateTime)
+	public J setDateTime(Boolean dateTime)
 	{
 		this.dateTime = dateTime;
+		return (J) this;
 	}
 
 	/**
@@ -166,9 +172,10 @@ public class ModernizrInputTypesDto
 	 *
 	 * @param date
 	 */
-	public void setDate(Boolean date)
+	public J setDate(Boolean date)
 	{
 		this.date = date;
+		return (J) this;
 	}
 
 	/**
@@ -186,9 +193,10 @@ public class ModernizrInputTypesDto
 	 *
 	 * @param month
 	 */
-	public void setMonth(Boolean month)
+	public J setMonth(Boolean month)
 	{
 		this.month = month;
+		return (J) this;
 	}
 
 	/**
@@ -206,9 +214,10 @@ public class ModernizrInputTypesDto
 	 *
 	 * @param week
 	 */
-	public void setWeek(Boolean week)
+	public J setWeek(Boolean week)
 	{
 		this.week = week;
+		return (J) this;
 	}
 
 	/**
@@ -226,9 +235,10 @@ public class ModernizrInputTypesDto
 	 *
 	 * @param time
 	 */
-	public void setTime(Boolean time)
+	public J setTime(Boolean time)
 	{
 		this.time = time;
+		return (J) this;
 	}
 
 	/**
@@ -246,9 +256,10 @@ public class ModernizrInputTypesDto
 	 *
 	 * @param datetimeLocal
 	 */
-	public void setDatetimeLocal(Boolean datetimeLocal)
+	public J setDatetimeLocal(Boolean datetimeLocal)
 	{
 		this.datetimeLocal = datetimeLocal;
+		return (J) this;
 	}
 
 	/**
@@ -266,9 +277,10 @@ public class ModernizrInputTypesDto
 	 *
 	 * @param number
 	 */
-	public void setNumber(Boolean number)
+	public J setNumber(Boolean number)
 	{
 		this.number = number;
+		return (J) this;
 	}
 
 	/**
@@ -286,9 +298,10 @@ public class ModernizrInputTypesDto
 	 *
 	 * @param range
 	 */
-	public void setRange(Boolean range)
+	public J setRange(Boolean range)
 	{
 		this.range = range;
+		return (J) this;
 	}
 
 	/**
@@ -306,9 +319,10 @@ public class ModernizrInputTypesDto
 	 *
 	 * @param collr
 	 */
-	public void setCollr(Boolean collr)
+	public J setCollr(Boolean collr)
 	{
 		this.collr = collr;
+		return (J) this;
 	}
 
 }

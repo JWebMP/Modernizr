@@ -24,12 +24,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @author GedMarc
  * @since Nov 9, 2016
  */
-public class ModernizrDto
+@SuppressWarnings("unchecked")
+public class ModernizrDto<J extends ModernizrDto<J>>
 		extends ModernizrJSDto
 {
 
-	private ModernizrInputDto input;
-	private ModernizrInputTypesDto inputtypes;
+	private ModernizrInputDto<?> input;
+	private ModernizrInputTypesDto<?> inputtypes;
 
 	@JsonProperty("_version")
 	private String version;
@@ -223,7 +224,7 @@ public class ModernizrDto
 	 *
 	 * @return
 	 */
-	public ModernizrInputDto getInput()
+	public ModernizrInputDto<?> getInput()
 	{
 		return input;
 	}
@@ -233,9 +234,10 @@ public class ModernizrDto
 	 *
 	 * @param input
 	 */
-	public void setInput(ModernizrInputDto input)
+	public J setInput(ModernizrInputDto<?> input)
 	{
 		this.input = input;
+		return (J) this;
 	}
 
 	/**
@@ -243,7 +245,7 @@ public class ModernizrDto
 	 *
 	 * @return
 	 */
-	public ModernizrInputTypesDto getInputtypes()
+	public ModernizrInputTypesDto<?> getInputtypes()
 	{
 		return inputtypes;
 	}
@@ -253,9 +255,10 @@ public class ModernizrDto
 	 *
 	 * @param inputtypes
 	 */
-	public void setInputtypes(ModernizrInputTypesDto inputtypes)
+	public J setInputtypes(ModernizrInputTypesDto<?> inputtypes)
 	{
 		this.inputtypes = inputtypes;
+		return (J) this;
 	}
 
 	/**
@@ -3483,8 +3486,9 @@ public class ModernizrDto
 		return version;
 	}
 
-	public void setVersion(String version)
+	public J setVersion(String version)
 	{
 		this.version = version;
+		return (J) this;
 	}
 }

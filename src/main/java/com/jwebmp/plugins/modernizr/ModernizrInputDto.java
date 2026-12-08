@@ -23,7 +23,8 @@ package com.jwebmp.plugins.modernizr;
  * @version 1.0
  * @since Nov 21, 2016
  */
-public class ModernizrInputDto
+@SuppressWarnings("unchecked")
+public class ModernizrInputDto<J extends ModernizrInputDto<J>>
 {
 
 	private Boolean autocomplete;
@@ -60,9 +61,10 @@ public class ModernizrInputDto
 	 *
 	 * @param autocomplete
 	 */
-	public void setAutocomplete(Boolean autocomplete)
+	public J setAutocomplete(Boolean autocomplete)
 	{
 		this.autocomplete = autocomplete;
+		return (J) this;
 	}
 
 	/**
@@ -80,9 +82,10 @@ public class ModernizrInputDto
 	 *
 	 * @param autofocus
 	 */
-	public void setAutofocus(Boolean autofocus)
+	public J setAutofocus(Boolean autofocus)
 	{
 		this.autofocus = autofocus;
+		return (J) this;
 	}
 
 	/**
@@ -100,9 +103,10 @@ public class ModernizrInputDto
 	 *
 	 * @param list
 	 */
-	public void setList(Boolean list)
+	public J setList(Boolean list)
 	{
 		this.list = list;
+		return (J) this;
 	}
 
 	/**
@@ -120,9 +124,10 @@ public class ModernizrInputDto
 	 *
 	 * @param placeholder
 	 */
-	public void setPlaceholder(Boolean placeholder)
+	public J setPlaceholder(Boolean placeholder)
 	{
 		this.placeholder = placeholder;
+		return (J) this;
 	}
 
 	/**
@@ -140,9 +145,10 @@ public class ModernizrInputDto
 	 *
 	 * @param max
 	 */
-	public void setMax(Boolean max)
+	public J setMax(Boolean max)
 	{
 		this.max = max;
+		return (J) this;
 	}
 
 	/**
@@ -160,9 +166,10 @@ public class ModernizrInputDto
 	 *
 	 * @param min
 	 */
-	public void setMin(Boolean min)
+	public J setMin(Boolean min)
 	{
 		this.min = min;
+		return (J) this;
 	}
 
 	/**
@@ -180,9 +187,10 @@ public class ModernizrInputDto
 	 *
 	 * @param multiple
 	 */
-	public void setMultiple(Boolean multiple)
+	public J setMultiple(Boolean multiple)
 	{
 		this.multiple = multiple;
+		return (J) this;
 	}
 
 	/**
@@ -200,9 +208,10 @@ public class ModernizrInputDto
 	 *
 	 * @param pattern
 	 */
-	public void setPattern(Boolean pattern)
+	public J setPattern(Boolean pattern)
 	{
 		this.pattern = pattern;
+		return (J) this;
 	}
 
 	/**
@@ -220,9 +229,10 @@ public class ModernizrInputDto
 	 *
 	 * @param required
 	 */
-	public void setRequired(Boolean required)
+	public J setRequired(Boolean required)
 	{
 		this.required = required;
+		return (J) this;
 	}
 
 	/**
@@ -240,9 +250,10 @@ public class ModernizrInputDto
 	 *
 	 * @param step
 	 */
-	public void setStep(Boolean step)
+	public J setStep(Boolean step)
 	{
 		this.step = step;
+		return (J) this;
 	}
 
 }

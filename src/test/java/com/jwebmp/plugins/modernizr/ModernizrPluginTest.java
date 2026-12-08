@@ -156,4 +156,22 @@ public class ModernizrPluginTest extends BaseTest {
         assertEquals(Boolean.TRUE, dto.getInput().getList());
         assertNull(dto.isWebgl(), "A detect that was not reported stays unknown rather than false");
     }
+
+    @Test
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    void settersReturnTheSelfTypeSoCallsChain() throws Exception {
+        ModernizrInputDto<?> input = new ModernizrInputDto<>().setList(true).setPlaceholder(false);
+        ModernizrDto<?> dto = new ModernizrDto<>().setVersion("3.13.1").setInput(input);
+
+        assertSame(input, dto.getInput());
+        assertEquals("3.13.1", dto.getVersion());
+        assertEquals(Boolean.TRUE, dto.getInput().getList());
+        assertEquals(Boolean.FALSE, dto.getInput().getPlaceholder());
+
+        // The chained setters remain usable by Jackson
+        ModernizrDto read = JsonMapper.builder()
+                .build()
+                .readValue("{\"_version\":\"3.13.1\",\"input\":{\"list\":true}}", ModernizrDto.class);
+        assertEquals(Boolean.TRUE, read.getInput().getList());
+    }
 }
